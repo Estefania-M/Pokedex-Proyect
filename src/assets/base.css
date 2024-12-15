@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-image: url('poke-bg.png'); 
+    background-repeat: repeat;  
+    background-position: center; 
+    background-size: 500px; 
+    background-attachment: fixed;
+}
+
+.slogan {
+  color: rgb(255, 196, 0);
+  font-weight: bold; 
+}
+
+.title {
+  text-shadow: 4px 3px 4px rgb(0, 0, 0);
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    column-gap: 10px;
+  }
+
+.paginate-buttons {
+    height: 40px;
+    width: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: rgb(242, 242, 242);
+    border: 1px solid rgb(217, 217, 217);
+    color: black;
+}
+
+.paginate-buttons:hover {
+    background-color: #d8d8d8;
+}
+
+.active-page {
+    background-color: #b40000;
+    border: 1px solid #b40000;
+    color: white;
+}
+
+.active-page:hover {
+    background-color: #a70000;
+}
+
+/* Skeleton loader grid */
+.skeleton-loader-container-grid {
+  position: relative;
+  height: 200px;
+  background-color: #3f3f3f;
+  border-radius: 8px;
+}
+
+.skeleton-loader-grid {
+  background: linear-gradient(90deg, #3f3f3f 25%, #4d4d4d 50%, #3f3f3f 75%);
+  background-size: 200% 100%;
+  animation: loading 6s infinite ease-in-out;
+  height: 100%;
+  border-radius: 8px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
