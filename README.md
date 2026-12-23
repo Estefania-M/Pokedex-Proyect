@@ -1,42 +1,61 @@
-# Pokedex-Proyect
-En este repositorio se crea una aplicación web para buscar y listar los primeros 150 Pokémon utilizando la PokeAPI .
+# Pokédex
 
-## Tecnologías utilizadas
-- **PokeAPI**: API pública para acceder a los datos de los Pokémon.
-- **Vue 3**: Framework de JavaScript para construir interfaces de usuario. Se utiliza la **Composition API**.
-- **Tailwind CSS**: Framework de CSS que permite diseñar rápidamente interfaces personalizadas con clases de utilidad.
+Una aplicación web para explorar los **primeros 150 Pokémon**, desde Bulbasaur hasta Mewtwo. Puedes buscar por nombre y abrir una tarjeta para conocer los tipos, las habilidades, el peso y la altura de cada Pokémon.
 
-## Prerrequisitos
-Es necesario tener instaladas las siguientes herramientas:
+**Vue 3 · JavaScript · Tailwind CSS · Vue Router · Axios · Vite**
 
-- **Node.js** y **npm**: Para instalar las dependencias ([Referencia](https://nodejs.org/)).
-- **Git**: Para el control de versiones.
-- **Visual Studio Code** (recomendado) o cualquier editor de texto.
+![Catálogo de la Pokédex con las primeras diez tarjetas y sus iconos de tipo](docs/img/catalogo.png)
 
-## Configuración del proyecto
+## Del catálogo a la ficha
 
-1. **Clona este repositorio**:
+El catálogo muestra **30 Pokémon por página**. Cada tarjeta incluye el número, la ilustración y un ícono que identifica el tipo principal. El color de fondo también cambia según el tipo.
 
-    ```sh
-    git clone https://github.com/tu_usuario/pokedex-proyect.git
-    cd pokedex-proyect
-    ```
+### Buscar por nombre
 
-2. **Instala las dependencias**:
-    ```sh
-    npm install
-    ```
+Escribe `char` y presiona **Enter** o **Search**. Aparecerán Charmander, Charmeleon y Charizard. La búsqueda reconoce el inicio del nombre sin distinguir mayúsculas de minúsculas. Para volver a la primera página del catálogo, selecciona **Clear Filter**.
 
-3. **Compliar localmente**: Para ejecutar el proyecto en tu máquina local, utiliza el siguiente comando:
-    ```sh
-    npm run dev
-    ```
+![Búsqueda de char con tres resultados en el catálogo](docs/img/busqueda.png)
 
-## Desafíos encontrados
-1. **Desconocimiento de Vue 3 con Composition API:** El primer desafío fue que al inicio del proyecto no se tenía experiencia con Vue 3 ni con la Composition API, por lo que se tuvo que buscar la documentación y recursos en línea para aprender cómo estructurar los componentes y manejar el estado de la aplicación de manera correcta.
+### Abrir una ficha
 
-2. **Instalación de Node.js:** También se tuvo el problema de no tener Node.js instalado en el sistema, lo que retrasó el inicio del proyecto. Por lo que se tuvo que instalar y configurar el entorno de desarrollo antes de continuar, dando algunos errores, los cuales se resolvieron con recursos en línea de resolución de estos problemas.
+Al seleccionar a Charizard puedes ver sus dos tipos, fuego y volador, junto con sus habilidades y medidas. La ficha incluye una ilustración y un sprite animado. Usa **Back** para volver al listado.
 
-3. **Desconocimiento de Tailwind CSS:** En el proyecto se podían aplicar las propias reglas en un archivo CSS, sin embargo, se quiso utilizar Tailwind CSS, ya que esta era una muy buena oportunidad para aprenderlo. Por lo que, como no se tenía experiencia previa, se investigó cómo instalarlo y configurarlo en el proyecto. Se utilizó mayormente la documentación oficial para comprender cómo usar las clases y personalizar los estilos.
+![Ficha de Charizard con sus tipos, peso, altura y habilidades](docs/img/detalle.png)
 
-4. **Falta de conocimiento sobre Pokémon:** Se conocía del tema antes, pero nunca se había jugado Pokemón ni se había visto la serie antes, por lo que se necesitaba entender mejor el diseño de las cartas y de los colores asociados con los diferentes tipos de Pokémon. Para resolverlo, se preguntó a amigos y cercanos, además de investigar sobre la iconografía y las paletas de colores usadas para los distintos tipos de Pokémon. Se quería asegurar que la aplicación tuviera un diseño atractivo.
+### Vista móvil
+
+En pantallas pequeñas, las tarjetas se ordenan en una columna y los datos de la ficha aparecen debajo de la ilustración.
+
+<p align="center">
+  <a href="docs/img/busqueda-movil.png"><img src="docs/img/busqueda-movil.png" width="32%" alt="Resultados de la búsqueda en una pantalla de celular"></a>
+  <a href="docs/img/detalle-movil.png"><img src="docs/img/detalle-movil.png" width="32%" alt="Ficha completa de Charizard en una pantalla de celular"></a>
+</p>
+
+## Cómo funciona
+
+- [PokemonList.vue](src/views/PokemonList.vue) consulta los primeros 150 Pokémon en [PokéAPI](https://pokeapi.co/) con Axios. Una vez cargados los datos, la búsqueda y la paginación se resuelven en el navegador.
+- [PokemonDetails.vue](src/views/PokemonDetails.vue) consulta el Pokémon seleccionado por su identificador y convierte el peso a kilogramos y la altura a metros.
+- [Vue Router](src/main.js) gestiona el catálogo y las fichas individuales. Por ejemplo, `/pokemon/6` abre la ficha de Charizard.
+
+## Ejecución local
+
+Necesitas Git, Node.js y npm. La aplicación requiere conexión a internet para consultar PokéAPI y cargar las imágenes.
+
+```bash
+git clone https://github.com/Estefania-M/Pokedex-Proyect.git
+cd Pokedex-Proyect
+npm ci
+npm run dev
+```
+
+Abre la dirección que muestra Vite en la terminal. Para probar la versión de producción, ejecuta `npm run build` y luego `npm run preview`.
+
+## Lo que aprendí
+
+Desarrollé este proyecto en 2024, cuando aún estaba aprendiendo sobre desarrollo web y dando mis primeros pasos con Vue 3 y la Composition API. Aprendí a separar los datos del catálogo de los resultados de búsqueda y a calcular qué tarjetas mostrar en cada página. Con Tailwind CSS adapté la cuadrícula al ancho de la pantalla y combiné colores e íconos para distinguir los tipos de Pokémon.
+
+Al revisar este proyecto con los conocimientos y la experiencia que tengo actualmente, reconozco que aún hay varios aspectos que podría mejorar. Hoy tomaría decisiones diferentes tanto en la estructura y organización del código como en el diseño de la interfaz y la experiencia de usuario.
+
+Sin embargo, quise conservar esta versión como parte de mi portafolio, ya que refleja una etapa importante de mi aprendizaje y me permite ver cuánto he avanzado como desarrolladora desde entonces. 🌱
+
+Las ilustraciones y los sprites provienen de [PokéAPI Sprites](https://github.com/PokeAPI/sprites).
